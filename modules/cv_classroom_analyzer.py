@@ -10,6 +10,7 @@
 from collections import deque
 import json
 import threading
+import time
 from typing import Dict, List, Optional
 
 import cv2
@@ -31,6 +32,9 @@ class ClassroomCVAnalyzer:
         self._light_history: Dict[int, deque] = {}
         self._daylight_history: Dict[int, deque] = {}
         self._heatmaps: Dict[int, np.ndarray] = {}
+        self._occ_window: Dict[int, deque] = {}
+        self._last_nonzero_occ: Dict[int, int] = {}
+        self._state_since: Dict[int, tuple[str, float]] = {}
 
     def reset_zone_state(self, zone_id: int) -> None:
         with self._lock:
@@ -38,6 +42,45 @@ class ClassroomCVAnalyzer:
             self._light_history.pop(zone_id, None)
             self._daylight_history.pop(zone_id, None)
             self._heatmaps.pop(zone_id, None)
+            self._occ_window.pop(zone_id, None)
+            self._last_nonzero_occ.pop(zone_id, None)
+            self._state_since.pop(zone_id, None)
+
+    def _smooth_occupancy(self, zone_id: int, raw_count: int) -> tuple[int, bool, float]:
+        """Prevent single missed-detection flicker from falsely triggering EMPTY state.
+
+        Requires 3 consecutive zero-person frames before transitioning from OCCUPIED -> EMPTY.
+        Returns (smoothed_count, occlusion_guard_active, state_duration_seconds).
+        """
+        now_mono = time.monotonic()
+        with self._lock:
+            win = self._occ_window.setdefault(zone_id, deque(maxlen=5))
+            win.append(raw_count)
+            occlusion_guard = False
+
+            if raw_count > 0:
+                self._last_nonzero_occ[zone_id] = raw_count
+                smoothed = raw_count
+            else:
+                prev_nonzero = self._last_nonzero_occ.get(zone_id, 0)
+                recent = list(win)
+                # Hold prior occupied count briefly if fewer than 3 consecutive zero frames
+                if prev_nonzero > 0 and len(recent) >= 2 and not all(v == 0 for v in recent[-3:]):
+                    smoothed = prev_nonzero
+                    occlusion_guard = True
+                else:
+                    self._last_nonzero_occ[zone_id] = 0
+                    smoothed = 0
+
+            status = "OCCUPIED" if smoothed > 0 else "EMPTY"
+            prev_state = self._state_since.get(zone_id)
+            if prev_state is None or prev_state[0] != status:
+                self._state_since[zone_id] = (status, now_mono)
+                duration_sec = 0.0
+            else:
+                duration_sec = max(0.0, now_mono - prev_state[1])
+
+            return smoothed, occlusion_guard, round(duration_sec, 1)
 
     @staticmethod
     def get_zone_config(zone_id: int) -> Dict:
@@ -514,25 +557,29 @@ class ClassroomCVAnalyzer:
         fan_est = self.estimate_fan_movement(zone_id, gray)
         other_apps = self.analyze_other_appliances(frame, yolo_objs)
 
-        total_people = len(people)
-        occupancy_status = "OCCUPIED" if total_people > 0 else "EMPTY"
+        raw_people = len(people)
+        smoothed_people, occlusion_guard, state_duration_sec = self._smooth_occupancy(zone_id, raw_people)
+        occupancy_status = "OCCUPIED" if smoothed_people > 0 else "EMPTY"
 
         cv_wastage_alerts: List[str] = []
-        if total_people == 0 and light_est["status"] == "ON":
+        if smoothed_people == 0 and light_est["status"] == "ON":
             cv_wastage_alerts.append(
-                "CV WASTAGE ALERT: Classroom appears EMPTY (0 people), but visible ceiling light(s) appear ON (Visual Estimate)."
+                "Possible energy wastage detected: Classroom appears EMPTY while visible ceiling light(s) appear ON (Visual Estimate)."
             )
-        if total_people == 0 and fan_est["status"] == "ROTATING":
+        if smoothed_people == 0 and fan_est["status"] == "ROTATING":
             cv_wastage_alerts.append(
-                "CV WASTAGE ALERT: Classroom appears EMPTY (0 people), but visible ceiling fan appears ROTATING (Visual Motion Estimate)."
+                "Possible energy wastage detected: Classroom appears EMPTY while visible ceiling fan appears ROTATING (Visual Motion Estimate)."
             )
         if daylight_est["daylight_waste"]:
             cv_wastage_alerts.append(
-                "DAYLIGHT SAVING OPPORTUNITY: Natural window brightness appears SUFFICIENT, yet visible light(s) appear ON."
+                "Daylight saving opportunity: Natural window brightness appears SUFFICIENT while visible light(s) appear ON."
             )
 
         return {
-            "count": total_people,
+            "count": smoothed_people,
+            "raw_frame_count": raw_people,
+            "occlusion_guard_active": occlusion_guard,
+            "state_duration_seconds": state_duration_sec,
             "occupancy_status": occupancy_status,
             "avg_confidence": avg_person_conf,
             "frame_width": w,

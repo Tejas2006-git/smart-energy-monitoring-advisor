@@ -141,6 +141,7 @@ def control_appliance(
     control_mode: Optional[str] = None,
     rated_watts: Optional[float] = None,
     standby_watts: Optional[float] = None,
+    operating_hours: Optional[float] = None,
     name: Optional[str] = None,
     triggered_by: str = "USER",
 ) -> Dict:
@@ -207,10 +208,21 @@ def control_appliance(
                 raise ValueError("Status must be ON, OFF, or STANDBY.")
             new_status = st
 
+        new_op_sec = float(row["operating_seconds"])
+        new_cum_kwh = float(row["cumulative_kwh"])
+        if operating_hours is not None:
+            hrs = float(operating_hours)
+            if hrs < 0 or hrs > 8760:
+                raise ValueError("operating_hours must be between 0 and 8760.")
+            new_op_sec = hrs * 3600.0
+            calc_watts = new_standby if new_status == "STANDBY" else new_watts
+            new_cum_kwh = round((calc_watts * hrs) / 1000.0, 6)
+
         conn.execute(
             """
             UPDATE appliances
             SET name = ?, rated_watts = ?, standby_watts = ?, status = ?, control_mode = ?,
+                operating_seconds = ?, cumulative_kwh = ?,
                 last_state_change = CASE WHEN ? != ? THEN ? ELSE last_state_change END,
                 last_energy_update = ?
             WHERE id = ?
@@ -221,6 +233,8 @@ def control_appliance(
                 new_standby,
                 new_status,
                 new_mode,
+                new_op_sec,
+                new_cum_kwh,
                 new_status,
                 old_status,
                 now,

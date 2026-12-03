@@ -463,7 +463,8 @@ def get_anomalies(
         params.append(date_str)
 
     sql = f"""
-        SELECT an.*, z.name AS zone_name, z.building AS building, a.name AS appliance_name
+        SELECT an.*, z.name AS zone_name, z.building AS building, z.occupancy AS zone_occupancy,
+               z.occupancy_mode AS zone_occupancy_mode, a.name AS appliance_name
         FROM anomalies an
         JOIN zones z ON z.id = an.zone_id
         LEFT JOIN appliances a ON a.id = an.appliance_id
@@ -480,4 +481,45 @@ def get_anomalies(
     """
     with db.db_session() as conn:
         rows = conn.execute(sql, params).fetchall()
-    return [dict(r) for r in rows]
+        cv_rows = conn.execute(
+            """
+            SELECT cv.*
+            FROM cv_observations cv
+            INNER JOIN (
+                SELECT zone_id, MAX(id) AS max_id
+                FROM cv_observations
+                GROUP BY zone_id
+            ) latest ON latest.max_id = cv.id
+            """
+        ).fetchall()
+    cv_by_zone = {r["zone_id"]: dict(r) for r in cv_rows}
+
+    enriched: List[Dict] = []
+    for r in rows:
+        d = dict(r)
+        cv = cv_by_zone.get(d["zone_id"])
+        dur_min = round(float(d.get("duration_seconds") or 0.0) / 60.0, 1)
+        occ_cnt = int(d.get("zone_occupancy") or 0)
+        occ_src = d.get("zone_occupancy_mode") or "MANUAL"
+
+        obs_parts = [f"Occupancy ({occ_src}): {occ_cnt} person(s)"]
+        if cv:
+            obs_parts.append(f"Visual Light Est.: {cv.get('light_status', 'UNCERTAIN')} ({int(float(cv.get('light_confidence') or 0)*100)}%)")
+            obs_parts.append(f"Fan Motion Est.: {cv.get('fan_status', 'UNCERTAIN')}")
+            obs_parts.append(f"Daylight Est.: {cv.get('daylight_status', 'UNCERTAIN')}")
+
+        atype = d.get("anomaly_type", "")
+        conf_pct = 90 if occ_src == "WEBCAM_YOLO" and cv else (82 if d["severity"] in ("HIGH", "CRITICAL") else 74)
+        if atype == "DAYLIGHT_LIGHTING_WASTE":
+            conf_pct = int(round(float(cv.get("daylight_confidence") or 0.72) * 100)) if cv else 70
+
+        d["evidence"] = {
+            "observed": f"[OBSERVED] {' · '.join(obs_parts)}",
+            "inferred": f"[ESTIMATED] Possible energy wastage in {d['zone_name']} ({atype.replace('_', ' ').title()}) over {dur_min:.1f} min.",
+            "simulated_basis": f"[SIMULATED] Configured load {d['current_power_w']:.0f} W -> est. {d['estimated_wasted_kwh']:.4f} kWh (₹{d['estimated_wasted_cost']:.2f}) wasted.",
+            "confidence_pct": conf_pct,
+            "why_generated": d["description"],
+            "confirmation_needed": "A physical smart meter or circuit relay sensor would confirm exact electrical current draw.",
+        }
+        enriched.append(d)
+    return enriched

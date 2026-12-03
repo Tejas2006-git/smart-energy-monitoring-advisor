@@ -291,6 +291,16 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("sidebar")?.classList.toggle("open");
   });
 
+  document.getElementById("btn-judge-demo")?.addEventListener("click", () => {
+    const bar = document.getElementById("judge-demo-bar");
+    if (bar) bar.style.display = bar.style.display === "none" ? "block" : "none";
+  });
+
+  document.getElementById("btn-close-judge-demo")?.addEventListener("click", () => {
+    const bar = document.getElementById("judge-demo-bar");
+    if (bar) bar.style.display = "none";
+  });
+
   // Topbar Simulation Toggle
   document.getElementById("btn-toggle-sim")?.addEventListener("click", async () => {
     const running = APP_STATE.dashboard?.live?.simulation_running ?? true;

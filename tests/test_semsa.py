@@ -547,6 +547,72 @@ class SmartEnergyAdvisorTestSuite(unittest.TestCase):
         self.assertTrue(all(c["building"] == "Main Academic Block" for c in cc["classrooms"]))
         self.assertIn("efficiency", cc)
         self.assertIn("projected_savings", cc)
+        self.assertIn("total_classrooms", cc["summary"])
+
+    # ------------------------------------------------------------------
+    # TEST 19-22: OCCLUSION SAFEGUARD, EVIDENCE PANEL, DURATION & INSUFFICIENT DATA
+    # ------------------------------------------------------------------
+    def test_19_temporal_occlusion_safeguard(self) -> None:
+        from modules.cv_classroom_analyzer import ClassroomCVAnalyzer
+
+        analyzer = ClassroomCVAnalyzer()
+        # 2 people detected -> OCCUPIED
+        cnt, guard, _ = analyzer._smooth_occupancy(55, 2)
+        self.assertEqual(cnt, 2)
+        self.assertFalse(guard)
+
+        # Single missed frame -> held at 2 with occlusion_guard=True
+        cnt2, guard2, _ = analyzer._smooth_occupancy(55, 0)
+        self.assertEqual(cnt2, 2)
+        self.assertTrue(guard2)
+
+        # Second missed frame -> still held
+        cnt3, guard3, _ = analyzer._smooth_occupancy(55, 0)
+        self.assertEqual(cnt3, 2)
+        self.assertTrue(guard3)
+
+        # Third consecutive zero frame -> transitions to EMPTY (0)
+        cnt4, guard4, _ = analyzer._smooth_occupancy(55, 0)
+        self.assertEqual(cnt4, 0)
+        self.assertFalse(guard4)
+
+    def test_20_ai_evidence_and_confidence_panel(self) -> None:
+        anomalies = self.client.post("/api/anomalies/analyze").get_json()["anomalies"]
+        self.assertTrue(len(anomalies) >= 1)
+        ev = anomalies[0]["evidence"]
+        self.assertIn("[OBSERVED]", ev["observed"])
+        self.assertIn("[ESTIMATED]", ev["inferred"])
+        self.assertIn("[SIMULATED]", ev["simulated_basis"])
+        self.assertTrue(50 <= ev["confidence_pct"] <= 100)
+        self.assertTrue(len(ev["confirmation_needed"]) > 10)
+
+    def test_21_operating_duration_and_carbon_estimates(self) -> None:
+        self.client.post("/api/settings", json={"electricity_tariff_inr": 10.0, "emission_factor_kg_per_kwh": 0.85})
+        ac = next(a for a in appliance_manager.list_appliances() if a["appliance_type"] == "Air Conditioner")
+        # 1500 W * 2 hours / 1000 = 3.0 kWh, cost = 3.0 * 10 = Rs 30.0
+        res = self.client.post(
+            f"/api/appliances/{ac['id']}/control",
+            json={"status": "ON", "rated_watts": 1500, "operating_hours": 2.0},
+        ).get_json()["appliance"]
+        self.assertAlmostEqual(res["cumulative_kwh"], 3.0, places=4)
+        self.assertAlmostEqual(res["estimated_cost_inr"], 30.0, places=2)
+
+        cb = self.client.get("/api/carbon").get_json()
+        self.assertNotIn("equivalents", cb)
+        self.assertEqual(cb["emission_factor_kg_per_kwh"], 0.85)
+        self.assertAlmostEqual(
+            cb["today_co2_emitted_kg"],
+            round(cb["today_energy_consumed_kwh"] * 0.85, 3),
+            places=2,
+        )
+
+    def test_22_forecast_insufficient_data_guard(self) -> None:
+        with db.db_session() as conn:
+            conn.execute("DELETE FROM energy_records")
+        pr = self.client.get("/api/predictions").get_json()
+        self.assertTrue(pr["insufficient_data"])
+        self.assertEqual(pr["forecast_label"], "Insufficient historical data")
+        self.assertEqual(pr["hourly_forecast"], [])
 
 
 if __name__ == "__main__":

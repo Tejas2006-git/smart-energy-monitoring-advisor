@@ -461,6 +461,9 @@ def create_app(start_worker: bool = True) -> Flask:
                 "zone_id": zone_id,
                 "zone_name": zone["name"],
                 "count": count,
+                "raw_frame_count": det.get("raw_frame_count", count),
+                "occlusion_guard_active": det.get("occlusion_guard_active", False),
+                "state_duration_seconds": det.get("state_duration_seconds", 0.0),
                 "occupancy_status": occ_status,
                 "zone_counts": zone_counts,
                 "zone_occupied": det["zone_occupied"],
@@ -785,10 +788,27 @@ def create_app(start_worker: bool = True) -> Flask:
             and (not building or any(c["zone_id"] == r.get("zone_id") for c in classrooms))
         ]
 
+        waste_totals: dict[str, float] = {}
+        for a in anomalies:
+            waste_totals[a["zone_name"]] = waste_totals.get(a["zone_name"], 0.0) + float(a.get("estimated_wasted_cost") or 0.0)
+        highest_waste_zone = max(waste_totals.items(), key=lambda x: x[1])[0] if waste_totals else "None"
+        carbon = carbon_calculator.get_carbon_summary()
+
         return jsonify(
             {
                 "ok": True,
                 "filters": {"zone_id": zone_id, "building": building, "date": date_str, "severity": severity},
+                "summary": {
+                    "total_classrooms": len(classrooms),
+                    "current_occupancy": sum(c["occupancy"] for c in classrooms),
+                    "active_alerts": len(anomalies),
+                    "estimated_daily_kwh": live["today_energy_kwh"],
+                    "estimated_daily_cost_inr": live["today_cost_inr"],
+                    "today_co2_emitted_kg": carbon["today_co2_emitted_kg"],
+                    "today_co2_avoided_kg": carbon["today_co2_avoided_kg"],
+                    "highest_wastage_zone": highest_waste_zone,
+                    "best_performing_classroom": eff["best_performing"]["zone_name"] if eff.get("best_performing") else "--",
+                },
                 "classrooms": classrooms,
                 "alerts": anomalies,
                 "efficiency": eff,
@@ -842,6 +862,7 @@ def create_app(start_worker: bool = True) -> Flask:
                 control_mode=data.get("control_mode"),
                 rated_watts=data.get("rated_watts"),
                 standby_watts=data.get("standby_watts"),
+                operating_hours=data.get("operating_hours"),
                 name=data.get("name"),
                 triggered_by="USER",
             )

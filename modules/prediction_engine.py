@@ -65,6 +65,31 @@ def generate_predictions() -> Dict:
             """
         ).fetchall()
 
+    if len(daily_rows) < 3:
+        return {
+            "is_prediction": True,
+            "insufficient_data": True,
+            "is_demo_forecast": False,
+            "forecast_label": "Insufficient historical data",
+            "disclaimer": "Insufficient historical data: at least 3 distinct days of simulated or recorded energy history are required to compute a statistical trend forecast.",
+            "model_name": "Insufficient Data Guard",
+            "trend_direction": "UNKNOWN",
+            "uncertainty_pct": None,
+            "tariff_inr": tariff,
+            "hourly_forecast": [],
+            "daily_forecast": [],
+            "peak_hours": [],
+            "weekly_summary": {"predicted_kwh": 0.0, "predicted_cost_inr": 0.0},
+            "monthly_summary": {
+                "predicted_kwh": 0.0,
+                "predicted_cost_inr": 0.0,
+                "potential_savings_kwh": 0.0,
+                "potential_savings_inr": 0.0,
+            },
+            "likely_unused_rooms": [],
+            "generated_at": now_iso,
+        }
+
     is_demo_forecast = int(live_count) < 24
     forecast_label = "DEMO FORECAST (Seeded Baseline + Live Simulation)" if is_demo_forecast else "MODEL FORECAST"
 
@@ -186,12 +211,18 @@ def generate_predictions() -> Dict:
             ),
         )
 
+    slope = float(reg.coef_[0]) if len(reg.coef_) > 0 else 0.0
+    trend_dir = "INCREASING" if slope > 0.35 else ("DECREASING" if slope < -0.35 else "STABLE")
+
     return {
         "is_prediction": True,
+        "insufficient_data": False,
         "is_demo_forecast": is_demo_forecast,
         "forecast_label": forecast_label,
         "disclaimer": "All forecast figures are predictive estimates generated from historical averages and regression trends, not actual measurements.",
         "model_name": "Moving Average + Linear Regression",
+        "trend_direction": trend_dir,
+        "uncertainty_pct": 15 if is_demo_forecast else 10,
         "tariff_inr": tariff,
         "hourly_forecast": hourly_forecast,
         "daily_forecast": daily_forecast,

@@ -5,7 +5,9 @@ window.renderPredictiveAnalyticsView = function renderPredictiveAnalyticsView() 
   const analytics = APP_STATE.analytics;
   if (!preds) return;
 
-  document.getElementById("pred-badge").textContent = preds.is_demo_forecast ? "DEMO FORECAST" : "MODEL FORECAST";
+  document.getElementById("pred-badge").textContent = preds.insufficient_data
+    ? "Insufficient historical data"
+    : `${preds.is_demo_forecast ? "DEMO FORECAST" : "MODEL FORECAST"} · ${preds.trend_direction || "STABLE"} (±${preds.uncertainty_pct || 15}%)`;
   document.getElementById("pred-disclaimer").textContent = preds.disclaimer;
 
   document.getElementById("pred-weekly-kwh").textContent = `${preds.weekly_summary.predicted_kwh} kWh`;

@@ -117,12 +117,36 @@
             <span id="sim-status-dot" class="sim-dot"></span>
             <span id="sim-status-text">SIMULATION MODE: RUNNING (1x)</span>
           </span>
+          <button id="btn-judge-demo" class="btn btn-primary btn-sm">3-Min Judge Demo</button>
           <button id="btn-toggle-sim" class="btn btn-cyan btn-sm">Pause Simulation</button>
           <button id="btn-reset-demo" class="btn btn-danger btn-sm">Reset Demo</button>
         </div>
       </header>
 
       <main class="content-wrap">
+        <!-- 3-MINUTE JUDGE DEMONSTRATION GUIDE -->
+        <div id="judge-demo-bar" class="glass-card" style="display:none;margin-bottom:16px;border-color:rgba(16,185,129,0.45);">
+          <div class="card-header" style="margin-bottom:10px;">
+            <div>
+              <div class="card-title">3-Minute Judge Demonstration Mode <span class="badge badge-emerald">DEMO GUIDE</span></div>
+              <div class="card-subtitle">Live webcam observations (`OBSERVED`) are strictly separated from software energy telemetry (`SIMULATED`) and policy projections (`ESTIMATED`).</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button class="btn btn-danger btn-sm" onclick="document.getElementById('btn-reset-demo').click()">Reset Demo State</button>
+              <button id="btn-close-judge-demo" class="btn btn-sm">Close Guide</button>
+            </div>
+          </div>
+          <div id="judge-demo-steps" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;">
+            <button class="btn btn-sm" style="justify-content:flex-start;" onclick="navigateTo('overview')">1. Overview Dashboard (KPIs &amp; Charts)</button>
+            <button class="btn btn-sm" style="justify-content:flex-start;" onclick="navigateTo('classroom-webcam')">2–4. Start Webcam &amp; YOLO Counting</button>
+            <button class="btn btn-sm" style="justify-content:flex-start;" onclick="navigateTo('digital-twin')">5. Simulate Empty Classroom (0 Occ)</button>
+            <button class="btn btn-sm" style="justify-content:flex-start;" onclick="navigateTo('appliance-simulator')">6. Switch ON Lights &amp; Fans (Simulated)</button>
+            <button class="btn btn-sm" style="justify-content:flex-start;" onclick="navigateTo('waste-detection')">7–8. Wastage Alert &amp; AI Evidence Panel</button>
+            <button class="btn btn-sm" style="justify-content:flex-start;" onclick="navigateTo('settings')">9–10. Change Tariff, Power &amp; Duration</button>
+            <button class="btn btn-sm" style="justify-content:flex-start;" onclick="navigateTo('energy-comparison')">11. Baseline vs Optimized Comparison</button>
+            <button class="btn btn-sm" style="justify-content:flex-start;" onclick="navigateTo('carbon-footprint')">12. Carbon Estimates &amp; Advisor</button>
+          </div>
+        </div>
         <!-- 1. OVERVIEW DASHBOARD -->
         <section id="section-overview" class="section-view active">
           <div class="kpi-grid">
@@ -254,9 +278,12 @@
             </div>
 
             <div class="kpi-grid" style="margin-bottom:0;">
+              <div class="kpi-card info"><div class="kpi-label">Classrooms Monitored</div><div id="cc-total-rooms" class="kpi-value">0</div><div id="cc-total-occ" class="kpi-meta">Occupancy: 0 (OBSERVED)</div></div>
+              <div class="kpi-card"><div class="kpi-label">Est. Daily Energy (SIM)</div><div id="cc-daily-kwh" class="kpi-value">0 kWh</div><div id="cc-daily-cost" class="kpi-meta">Est. Cost: ₹0 (SIMULATED)</div></div>
+              <div class="kpi-card"><div class="kpi-label">Carbon Impact (EST)</div><div id="cc-carbon-kg" class="kpi-value">0 kg</div><div id="cc-carbon-avoided" class="kpi-meta">Avoided: 0 kg (ESTIMATED)</div></div>
               <div class="kpi-card"><div class="kpi-label">Campus Efficiency Avg</div><div id="cc-avg-score" class="kpi-value">0 / 100</div><div class="kpi-meta">Documented formula</div></div>
               <div class="kpi-card"><div class="kpi-label">Best Performing Room</div><div id="cc-best-room" class="kpi-value" style="font-size:16px;">--</div><div id="cc-best-score" class="kpi-meta">Score: --</div></div>
-              <div class="kpi-card warn"><div class="kpi-label">Needs Improvement</div><div id="cc-worst-room" class="kpi-value" style="font-size:16px;">--</div><div id="cc-worst-score" class="kpi-meta">Score: --</div></div>
+              <div class="kpi-card warn"><div class="kpi-label">Highest Wastage Zone</div><div id="cc-highest-waste" class="kpi-value" style="font-size:16px;">--</div><div id="cc-worst-score" class="kpi-meta">Needs improvement: --</div></div>
               <div class="kpi-card warn"><div class="kpi-label">Filtered Active Alerts</div><div id="cc-alerts-count" class="kpi-value">0</div><div class="kpi-meta">Wastage &amp; schedule alerts</div></div>
               <div class="kpi-card info"><div class="kpi-label">Projected Savings (What-If)</div><div id="cc-proj-inr" class="kpi-value">₹0/mo</div><div id="cc-proj-kwh" class="kpi-meta">0 kWh projected (not actual)</div></div>
             </div>
@@ -425,7 +452,7 @@
                 <thead>
                   <tr>
                     <th>Appliance</th><th>Room</th><th>Switch State</th><th>Control Mode</th>
-                    <th>Rated (W)</th><th>Current (W)</th><th>Energy (kWh)</th><th>Est. Cost</th><th>Runtime</th><th>Action</th>
+                    <th>Rated (W)</th><th>Sim. Hours</th><th>Current (SIM)</th><th>Energy (SIM)</th><th>Cost (SIM)</th><th>Action</th>
                   </tr>
                 </thead>
                 <tbody id="appliances-tbody"></tbody>
@@ -835,11 +862,11 @@
               <span class="badge badge-emerald">Estimated Impact</span>
             </div>
             <div class="kpi-grid">
-              <div class="kpi-card"><div class="kpi-label">Today's CO2 Avoided</div><div id="carbon-today" class="kpi-value">0 kg</div><div class="kpi-meta">From saved electricity</div></div>
-              <div class="kpi-card"><div class="kpi-label">Weekly CO2 Avoided</div><div id="carbon-weekly" class="kpi-value">0 kg</div><div class="kpi-meta">7-day estimated impact</div></div>
-              <div class="kpi-card"><div class="kpi-label">Monthly CO2 Avoided</div><div id="carbon-monthly" class="kpi-value">0 kg</div><div class="kpi-meta">30-day estimated impact</div></div>
-              <div class="kpi-card info"><div class="kpi-label">Trees Annual Equivalent</div><div id="carbon-trees" class="kpi-value">0</div><div class="kpi-meta">~21.77 kg CO2/tree/yr</div></div>
-              <div class="kpi-card info"><div class="kpi-label">Car km Avoided</div><div id="carbon-car" class="kpi-value">0 km</div><div class="kpi-meta">~0.192 kg CO2/km</div></div>
+              <div class="kpi-card"><div class="kpi-label">Today's Est. CO2 Avoided</div><div id="carbon-today" class="kpi-value">0 kg</div><div class="kpi-meta">ESTIMATED from saved kWh</div></div>
+              <div class="kpi-card"><div class="kpi-label">Weekly Est. CO2 Avoided</div><div id="carbon-weekly" class="kpi-value">0 kg</div><div class="kpi-meta">7-day estimated impact</div></div>
+              <div class="kpi-card"><div class="kpi-label">Monthly Est. CO2 Avoided</div><div id="carbon-monthly" class="kpi-value">0 kg</div><div class="kpi-meta">30-day estimated impact</div></div>
+              <div class="kpi-card warn"><div class="kpi-label">Today's Est. CO2 Emitted</div><div id="carbon-emitted-today" class="kpi-value">0 kg</div><div class="kpi-meta">From simulated kWh</div></div>
+              <div class="kpi-card info"><div class="kpi-label">Emission Factor Used</div><div id="carbon-factor" class="kpi-value">0.82</div><div class="kpi-meta">kg CO2 / kWh (configurable)</div></div>
             </div>
             <div style="margin-top:8px;">
               <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
@@ -872,14 +899,15 @@
           <div class="grid-2">
             <div class="glass-card">
               <div class="card-header">
-                <div><div class="card-title">Normal Operation vs Smart Operation</div><div class="card-subtitle">Realized baseline comparison</div></div>
+                <div><div class="card-title">BASELINE vs OPTIMIZED Comparison</div><div class="card-subtitle">BASELINE (Normal schedule) vs OPTIMIZED (With saving strategies) · Simulated &amp; Projected</div></div>
               </div>
               <div class="kpi-grid" style="grid-template-columns:repeat(2,1fr);">
-                <div class="kpi-card warn"><div class="kpi-label">Weekly Normal Schedule Est.</div><div id="comp-normal-kwh" class="kpi-value">0 kWh</div></div>
-                <div class="kpi-card"><div class="kpi-label">Weekly Smart Operation</div><div id="comp-smart-kwh" class="kpi-value">0 kWh</div></div>
-                <div class="kpi-card"><div class="kpi-label">Weekly Saved</div><div id="comp-saved-kwh" class="kpi-value">0 kWh</div><div id="comp-reduction-pct" class="kpi-meta">0% reduction</div></div>
-                <div class="kpi-card info"><div class="kpi-label">Weekly Cost &amp; CO2 Saved</div><div id="comp-cost-saved" class="kpi-value">₹0</div><div id="comp-co2-saved" class="kpi-meta">0 kg CO2</div></div>
+                <div class="kpi-card warn"><div class="kpi-label">BASELINE (Weekly Normal Est.)</div><div id="comp-normal-kwh" class="kpi-value">0 kWh</div></div>
+                <div class="kpi-card"><div class="kpi-label">OPTIMIZED (Weekly Smart)</div><div id="comp-smart-kwh" class="kpi-value">0 kWh</div></div>
+                <div class="kpi-card"><div class="kpi-label">Potential Energy Saved</div><div id="comp-saved-kwh" class="kpi-value">0 kWh</div><div id="comp-reduction-pct" class="kpi-meta">0% reduction</div></div>
+                <div class="kpi-card info"><div class="kpi-label">Potential Cost &amp; CO2 Saved</div><div id="comp-cost-saved" class="kpi-value">₹0</div><div id="comp-co2-saved" class="kpi-meta">0 kg CO2</div></div>
               </div>
+              <div id="comp-assumptions" style="font-size:11px;color:#94a3b8;margin-bottom:10px;">Assumptions: 10h normal campus baseline vs occupancy-driven Power Saver automation.</div>
               <div class="chart-box"><canvas id="chart-normal-vs-smart"></canvas></div>
             </div>
 

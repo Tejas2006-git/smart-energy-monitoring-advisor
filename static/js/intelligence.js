@@ -41,12 +41,19 @@ window.renderCommandCentreView = async function renderCommandCentreView() {
     const res = await apiFetch(`/api/command-centre?${params.toString()}`);
     const eff = res.efficiency || {};
     const proj = res.projected_savings || {};
+    const sum = res.summary || {};
 
+    document.getElementById("cc-total-rooms").textContent = sum.total_classrooms ?? 0;
+    document.getElementById("cc-total-occ").textContent = `Occupancy: ${sum.current_occupancy ?? 0} (OBSERVED)`;
+    document.getElementById("cc-daily-kwh").textContent = `${Number(sum.estimated_daily_kwh ?? 0).toFixed(3)} kWh`;
+    document.getElementById("cc-daily-cost").textContent = `Est. Cost: ₹${Number(sum.estimated_daily_cost_inr ?? 0).toFixed(2)} (SIMULATED)`;
+    document.getElementById("cc-carbon-kg").textContent = `${Number(sum.today_co2_emitted_kg ?? 0).toFixed(2)} kg`;
+    document.getElementById("cc-carbon-avoided").textContent = `Avoided: ${Number(sum.today_co2_avoided_kg ?? 0).toFixed(2)} kg (ESTIMATED)`;
     document.getElementById("cc-avg-score").textContent = `${eff.campus_average_score ?? 0} / 100`;
     document.getElementById("cc-best-room").textContent = eff.best_performing?.zone_name || "--";
     document.getElementById("cc-best-score").textContent = `Score: ${eff.best_performing?.score ?? "--"} (${eff.best_performing?.grade ?? "-"})`;
-    document.getElementById("cc-worst-room").textContent = eff.requires_improvement?.zone_name || "--";
-    document.getElementById("cc-worst-score").textContent = `Score: ${eff.requires_improvement?.score ?? "--"} (${eff.requires_improvement?.grade ?? "-"})`;
+    document.getElementById("cc-highest-waste").textContent = sum.highest_wastage_zone || "None";
+    document.getElementById("cc-worst-score").textContent = `Needs improvement: ${eff.requires_improvement?.zone_name ?? "--"} (${eff.requires_improvement?.score ?? "--"})`;
     document.getElementById("cc-alerts-count").textContent = (res.alerts || []).length;
     document.getElementById("cc-proj-inr").textContent = `₹${proj.projected_monthly_cost_inr ?? 0}/mo`;
     document.getElementById("cc-proj-kwh").textContent = `${proj.projected_monthly_kwh ?? 0} kWh projected (not actual)`;
@@ -85,18 +92,22 @@ window.renderCommandCentreView = async function renderCommandCentreView() {
     if (alertsEl) {
       const als = res.alerts || [];
       alertsEl.innerHTML = als.length
-        ? als.map((a) => `
+        ? als.map((a) => {
+          const ev = a.evidence || {};
+          return `
           <div style="padding:9px 11px;border-radius:9px;background:rgba(244,63,94,0.10);border:1px solid rgba(244,63,94,0.3);font-size:12px;">
             <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
               <strong>${escapeHtml(a.zone_name)} · ${escapeHtml(a.anomaly_type)}</strong>
-              ${severityBadge(a.severity)}
+              <span><span class="badge badge-cyan">${ev.confidence_pct ?? 80}% conf</span> ${severityBadge(a.severity)}</span>
             </div>
             <div>${escapeHtml(a.description)}</div>
+            <div style="font-size:11px;color:#cbd5e1;margin-top:3px;">${escapeHtml(ev.observed || "")}</div>
             <div style="color:#fcd34d;font-size:11px;margin-top:3px;">
-              Duration: ${Math.round((a.duration_seconds || 0) / 60)} min · Est. Loss: ₹${Number(a.estimated_wasted_cost || 0).toFixed(2)} · ${escapeHtml(a.recommended_action)}
+              Duration: ${Math.round((a.duration_seconds || 0) / 60)} min · Est. Loss (SIM): ₹${Number(a.estimated_wasted_cost || 0).toFixed(2)} · ${escapeHtml(a.recommended_action)}
             </div>
           </div>
-        `).join("")
+        `;
+        }).join("")
         : `<div style="color:#6ee7b7;font-size:12px;">No active alerts matching filters.</div>`;
     }
 

@@ -57,6 +57,26 @@ window.saveApplianceWattage = async function saveApplianceWattage(id) {
   }
 };
 
+window.saveApplianceHours = async function saveApplianceHours(id) {
+  const inp = document.getElementById(`hours-input-${id}`);
+  if (!inp) return;
+  const hrs = Number(inp.value);
+  if (Number.isNaN(hrs) || hrs < 0) {
+    showToast("Operating duration must be >= 0 hours.", true);
+    return;
+  }
+  try {
+    await apiFetch(`/api/appliances/${id}/control`, {
+      method: "POST",
+      body: { operating_hours: hrs },
+    });
+    showToast(`Simulated ${hrs}h operating duration.`);
+    refreshCoreTelemetry(true);
+  } catch (e) {
+    showToast(e.message, true);
+  }
+};
+
 window.deleteAppliance = async function deleteAppliance(id, name) {
   try {
     await apiFetch(`/api/appliances/${id}`, { method: "DELETE" });
@@ -110,14 +130,19 @@ window.renderAppliancesView = function renderAppliancesView() {
       </td>
       <td>
         <div style="display:flex;gap:4px;align-items:center;">
-          <input id="watts-input-${a.id}" type="number" min="0" max="50000" step="1" class="form-control" style="width:72px;padding:4px 6px;" value="${a.rated_watts}" />
+          <input id="watts-input-${a.id}" type="number" min="0" max="50000" step="1" class="form-control" style="width:68px;padding:4px 6px;" value="${a.rated_watts}" />
           <button class="btn btn-sm" onclick="saveApplianceWattage(${a.id})">Set</button>
         </div>
       </td>
-      <td><strong style="color:${a.current_watts > 0 ? "#6ee7b7" : "#94a3b8"};">${a.current_watts.toFixed(0)} W</strong></td>
+      <td>
+        <div style="display:flex;gap:4px;align-items:center;">
+          <input id="hours-input-${a.id}" type="number" min="0" max="8760" step="0.5" class="form-control" style="width:62px;padding:4px 6px;" value="${a.operating_hours.toFixed(2)}" />
+          <button class="btn btn-sm" onclick="saveApplianceHours(${a.id})">Set</button>
+        </div>
+      </td>
+      <td><strong style="color:${a.current_watts > 0 ? "#6ee7b7" : "#94a3b8"};">${a.current_watts.toFixed(0)} W</strong> <span style="font-size:9px;color:#64748b;">SIM</span></td>
       <td>${a.cumulative_kwh.toFixed(5)} kWh</td>
       <td>₹${a.estimated_cost_inr.toFixed(3)}</td>
-      <td>${formatDuration(a.operating_hours)}</td>
       <td><button class="btn btn-danger btn-sm" onclick="deleteAppliance(${a.id}, '${escapeHtml(a.name)}')">Remove</button></td>
     </tr>
   `).join("") || `<tr><td colspan="10" style="text-align:center;color:#94a3b8;">No appliances match current filters.</td></tr>`;

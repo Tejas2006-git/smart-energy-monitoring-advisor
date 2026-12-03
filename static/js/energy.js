@@ -8,27 +8,38 @@ window.renderAnomaliesView = async function renderAnomaliesView() {
     const res = await apiFetch(`/api/anomalies?status=${encodeURIComponent(status)}`);
     const items = res.anomalies || [];
     listEl.innerHTML = items.length
-      ? items.map((a) => `
+      ? items.map((a) => {
+        const ev = a.evidence || {};
+        return `
         <div class="kpi-card ${a.severity === "CRITICAL" || a.severity === "HIGH" ? "warn" : "info"}" style="padding:14px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
             <div style="display:flex;align-items:center;gap:8px;">
               ${severityBadge(a.severity)}
               <strong style="font-size:13.5px;">${escapeHtml(a.anomaly_type)}</strong>
               <span class="badge badge-slate">${escapeHtml(a.zone_name)}${a.appliance_name ? " · " + escapeHtml(a.appliance_name) : ""}</span>
+              <span class="badge badge-cyan">Confidence: ${ev.confidence_pct ?? 80}%</span>
             </div>
-            <div style="font-size:11px;color:#94a3b8;">Detected: ${escapeHtml((a.detected_at || "").replace("T", " ").slice(0, 19))} UTC · Status: <strong>${escapeHtml(a.status)}</strong></div>
+            <div style="font-size:11px;color:#94a3b8;">Detected: ${escapeHtml((a.detected_at || "").replace("T", " ").slice(0, 19))} UTC · Duration: ${Math.round((a.duration_seconds || 0) / 60)} min · Status: <strong>${escapeHtml(a.status)}</strong></div>
           </div>
-          <div style="font-size:13px;margin-bottom:6px;">${escapeHtml(a.description)}</div>
+          <div style="font-size:13px;margin-bottom:8px;">${escapeHtml(a.description)}</div>
+          <div style="padding:9px 11px;border-radius:9px;background:rgba(6,11,24,0.72);border:1px solid rgba(148,163,184,0.16);margin-bottom:8px;font-size:11.5px;">
+            <div style="font-weight:700;color:#67e8f9;margin-bottom:4px;">AI Evidence &amp; Confidence Panel</div>
+            <div>${escapeHtml(ev.observed || "")}</div>
+            <div>${escapeHtml(ev.inferred || "")}</div>
+            <div>${escapeHtml(ev.simulated_basis || "")}</div>
+            <div style="color:#94a3b8;margin-top:3px;"><strong>To Confirm:</strong> ${escapeHtml(ev.confirmation_needed || "")}</div>
+          </div>
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;">
             <div style="color:#6ee7b7;"><strong>Recommended:</strong> ${escapeHtml(a.recommended_action)}</div>
             <div style="display:flex;gap:10px;align-items:center;">
-              <span>Power: <strong>${Number(a.current_power_w).toFixed(0)} W</strong></span>
-              <span>Est. Waste: <strong>${Number(a.estimated_wasted_kwh).toFixed(3)} kWh (₹${Number(a.estimated_wasted_cost).toFixed(2)})</strong></span>
+              <span>Power (SIM): <strong>${Number(a.current_power_w).toFixed(0)} W</strong></span>
+              <span>Est. Waste (SIM): <strong>${Number(a.estimated_wasted_kwh).toFixed(3)} kWh (₹${Number(a.estimated_wasted_cost).toFixed(2)})</strong></span>
               ${a.status === "ACTIVE" ? `<button class="btn btn-primary btn-sm" onclick="triggerZonePowerSaver(${a.zone_id})">Apply Zone Power Saver</button>` : ""}
             </div>
           </div>
         </div>
-      `).join("")
+      `;
+      }).join("")
       : `<div style="padding:20px;text-align:center;color:#6ee7b7;">No ${status.toLowerCase()} energy anomalies found.</div>`;
   } catch (e) {
     console.error(e);
@@ -43,8 +54,8 @@ window.renderCarbonView = function renderCarbonView() {
   document.getElementById("carbon-today").textContent = `${c.today_co2_avoided_kg.toFixed(3)} kg`;
   document.getElementById("carbon-weekly").textContent = `${c.weekly_co2_avoided_kg.toFixed(2)} kg`;
   document.getElementById("carbon-monthly").textContent = `${c.monthly_co2_avoided_kg.toFixed(2)} kg`;
-  document.getElementById("carbon-trees").textContent = c.equivalents.trees_annual_equivalent;
-  document.getElementById("carbon-car").textContent = `${c.equivalents.car_km_avoided} km`;
+  document.getElementById("carbon-emitted-today").textContent = `${c.today_co2_emitted_kg.toFixed(3)} kg`;
+  document.getElementById("carbon-factor").textContent = `${c.emission_factor_kg_per_kwh}`;
   document.getElementById("carbon-progress-pct").textContent = `${c.sustainability_progress_pct}%`;
   document.getElementById("carbon-progress-bar").style.width = `${c.sustainability_progress_pct}%`;
 
