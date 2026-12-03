@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Energy Monitoring &amp; Saving Advisor</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <script src="/static/js/vendor/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">SE</div>
+        <div>
+          <div class="brand-title">SMART ENERGY</div>
+          <div class="brand-sub">Monitoring &amp; Saving Advisor</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Primary Navigation">
+        <div class="nav-group-label">Core Intelligence</div>
+        <button class="nav-item active" data-section="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Overview Dashboard</span>
+        </button>
+        <button class="nav-item" data-section="command-centre">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <span>Command Centre</span>
+          <span class="nav-badge" style="background:rgba(6,182,212,0.22);color:#67e8f9;">AI</span>
+        </button>
+        <button class="nav-item" data-section="live-monitoring">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>Live Energy Monitoring</span>
+        </button>
+        <button class="nav-item" data-section="appliance-simulator">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+          <span>Appliance Simulator</span>
+        </button>
+
+        <div class="nav-group-label">Vision &amp; Spatial</div>
+        <button class="nav-item" data-section="classroom-webcam">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 1.89.66 3.63 1.76 5l-1.76 5h16l-1.76-5A8 8 0 0 0 12 2z"/></svg>
+          <span>Classroom Camera</span>
+          <span class="nav-badge" style="background:rgba(16,185,129,0.22);color:#6ee7b7;">WEBCAM</span>
+        </button>
+        <button class="nav-item" data-section="cctv-occupancy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          <span>CCTV &amp; Occupancy</span>
+        </button>
+        <button class="nav-item" data-section="digital-twin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+          <span>Campus Digital Twin</span>
+        </button>
+        <button class="nav-item" data-section="timetable-efficiency">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Timetable &amp; Efficiency</span>
+        </button>
+
+        <div class="nav-group-label">AI &amp; Analytics</div>
+        <button class="nav-item" data-section="waste-detection">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Energy Waste Detection</span>
+          <span id="nav-anomaly-badge" class="nav-badge" style="display:none;">0</span>
+        </button>
+        <button class="nav-item" data-section="ai-advisor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+          <span>AI Saving Advisor</span>
+        </button>
+        <button class="nav-item" data-section="predictive-analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
+          <span>Predictive Analytics</span>
+        </button>
+        <button class="nav-item" data-section="carbon-footprint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+          <span>Carbon Footprint</span>
+        </button>
+        <button class="nav-item" data-section="energy-comparison">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Energy Comparison</span>
+        </button>
+
+        <div class="nav-group-label">Control &amp; System</div>
+        <button class="nav-item" data-section="automation-center">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Automation Center</span>
+        </button>
+        <button class="nav-item" data-section="event-history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Event History</span>
+        </button>
+        <button class="nav-item" data-section="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div>100% Software Telemetry Engine</div>
+        <div style="color:#6ee7b7;margin-top:2px;">All measurements are simulated</div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
+          <div>
+            <div id="topbar-title" class="page-title">Overview Dashboard</div>
+            <div id="topbar-subtitle" class="page-subtitle">Real-time software-simulated energy intelligence &amp; waste prevention</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="sim-pill" title="Software-based elapsed-time simulation — no physical hardware attached">
+            <span id="sim-status-dot" class="sim-dot"></span>
+            <span id="sim-status-text">SIMULATION MODE: RUNNING (1x)</span>
+          </span>
+          <button id="btn-toggle-sim" class="btn btn-cyan btn-sm">Pause Simulation</button>
+          <button id="btn-reset-demo" class="btn btn-danger btn-sm">Reset Demo</button>
+        </div>
+      </header>
+
+      <main class="content-wrap">
+        <!-- 1. OVERVIEW DASHBOARD -->
+        <section id="section-overview" class="section-view active">
+          <div class="kpi-grid">
+            <div class="kpi-card info"><div class="kpi-label">Monitored Zones</div><div id="kpi-zones" class="kpi-value">0</div><div class="kpi-meta">Campus rooms &amp; labs</div></div>
+            <div class="kpi-card info"><div class="kpi-label">Total Appliances</div><div id="kpi-appliances" class="kpi-value">0</div><div class="kpi-meta">Software-modeled loads</div></div>
+            <div class="kpi-card"><div class="kpi-label">Active Appliances</div><div id="kpi-active" class="kpi-value">0</div><div id="kpi-standby-meta" class="kpi-meta">0 in standby</div></div>
+            <div class="kpi-card"><div class="kpi-label">Simulated Power (W)</div><div id="kpi-power" class="kpi-value">0 W</div><div class="kpi-meta">Estimated live draw</div></div>
+            <div class="kpi-card"><div class="kpi-label">Today's Energy (kWh)</div><div id="kpi-kwh" class="kpi-value">0.000</div><div class="kpi-meta">Baseline + live elapsed</div></div>
+            <div class="kpi-card"><div class="kpi-label">Est. Electricity Cost</div><div id="kpi-cost" class="kpi-value">₹0.00</div><div id="kpi-tariff-meta" class="kpi-meta">Tariff: ₹8.00/kWh</div></div>
+            <div class="kpi-card"><div class="kpi-label">Energy Saved Today</div><div id="kpi-saved-kwh" class="kpi-value">0.000 kWh</div><div class="kpi-meta">Automation &amp; Power Saver</div></div>
+            <div class="kpi-card"><div class="kpi-label">Est. Money Saved</div><div id="kpi-saved-inr" class="kpi-value">₹0.00</div><div class="kpi-meta">Estimated cost avoided</div></div>
+            <div class="kpi-card warn"><div class="kpi-label">Detected Anomalies</div><div id="kpi-anomalies" class="kpi-value">0</div><div class="kpi-meta">Active waste alerts</div></div>
+            <div class="kpi-card"><div class="kpi-label">Est. CO2 Avoided</div><div id="kpi-co2" class="kpi-value">0.00 kg</div><div class="kpi-meta">Emission factor estimate</div></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="glass-card">
+              <div class="card-header">
+                <div><div class="card-title">1. Live Simulated Power Consumption (W)</div><div class="card-subtitle">1-second software telemetry stream</div></div>
+                <span class="badge badge-cyan">Live Simulation</span>
+              </div>
+              <div class="chart-box"><canvas id="chart-live-power"></canvas></div>
+            </div>
+            <div class="glass-card">
+              <div class="card-header">
+                <div><div class="card-title">2. Hourly Energy Consumption (kWh)</div><div class="card-subtitle">Today's 24-hour simulated profile</div></div>
+              </div>
+              <div class="chart-box"><canvas id="chart-hourly"></canvas></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="glass-card">
+              <div class="card-header">
+                <div><div class="card-title">3. Daily Energy Consumption (7 Days)</div><div class="card-subtitle">Estimated daily kWh usage</div></div>
+              </div>
+              <div class="chart-box"><canvas id="chart-daily"></canvas></div>
+            </div>
+            <div class="glass-card">
+              <div class="card-header">
+                <div><div class="card-title">4. Weekly Comparison (Normal vs Smart)</div><div class="card-subtitle">Estimated baseline vs automation-saved</div></div>
+              </div>
+              <div class="chart-box"><canvas id="chart-weekly-compare"></canvas></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="glass-card">
+              <div class="card-header">
+                <div><div class="card-title">5. Monthly Energy Forecast</div><div class="card-subtitle">Next 7-day &amp; 30-day trend projection</div></div>
+                <span id="overview-forecast-badge" class="badge badge-amber">DEMO FORECAST</span>
+              </div>
+              <div class="chart-box"><canvas id="chart-monthly-forecast"></canvas></div>
+            </div>
+            <div class="glass-card">
+              <div class="card-header">
+                <div><div class="card-title">6. Appliance-Wise Consumption</div><div class="card-subtitle">Simulated energy share by category</div></div>
+              </div>
+              <div class="chart-box"><canvas id="chart-appliance-wise"></canvas></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="glass-card">
+              <div class="card-header">
+                <div><div class="card-title">7. Energy Wastage Analysis (W)</div><div class="card-subtitle">Productive vs Standby vs Unnecessary Active</div></div>
+              </div>
+              <div class="chart-box"><canvas id="chart-wastage"></canvas></div>
+            </div>
+            <div class="glass-card">
+              <div class="card-header">
+                <div><div class="card-title">8. Energy Savings Progress</div><div class="card-subtitle">Consumed vs Avoided kWh across campus</div></div>
+              </div>
+              <div class="chart-box"><canvas id="chart-savings-progress"></canvas></div>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="glass-card">
+              <div class="card-header"><div class="card-title">Recent Energy Alerts</div><button class="btn btn-sm" onclick="navigateTo('waste-detection')">View All</button></div>
+              <div id="overview-alerts-list"></div>
+            </div>
+            <div class="glass-card">
+              <div class="card-header"><div class="card-title">Latest AI Recommendations</div><button class="btn btn-sm" onclick="navigateTo('ai-advisor')">Open Advisor</button></div>
+              <div id="overview-recs-list"></div>
+            </div>
+            <div class="glass-card">
+              <div class="card-header"><div class="card-title">Active Automation Events</div><button class="btn btn-sm" onclick="navigateTo('event-history')">Event Log</button></div>
+              <div id="overview-events-list"></div>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-header">
+              <div><div class="card-title">Room-Wise Energy Overview</div><div class="card-subtitle">Live simulated status across all campus zones</div></div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Zone</th><th>Building</th><th>Occupancy</th><th>Grid Mode</th><th>Active Loads</th><th>Simulated Power</th><th>Session Energy</th><th>Est. Cost</th></tr>
+                </thead>
+                <tbody id="overview-zones-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ADVANCED CAMPUS COMMAND CENTRE -->
+        <section id="section-command-centre" class="section-view">
+          <div class="glass-card" style="margin-bottom:16px;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Advanced Campus Command Centre</div>
+                <div class="card-subtitle">Unified live occupancy, zone heatmaps, CV estimates, timetable status, efficiency scores &amp; projected savings</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <select id="cc-zone-filter" class="form-select"><option value="">All Classrooms</option></select>
+                <select id="cc-building-filter" class="form-select"><option value="">All Buildings</option></select>
+                <input id="cc-date-filter" type="date" class="form-control" />
+                <select id="cc-severity-filter" class="form-select">
+                  <option value="">All Severities</option>
+                  <option value="CRITICAL">CRITICAL</option>
+                  <option value="HIGH">HIGH</option>
+                  <option value="MEDIUM">MEDIUM</option>
+                  <option value="LOW">LOW</option>
+                </select>
+                <button id="btn-cc-refresh" class="btn btn-primary btn-sm">Apply Filters</button>
+              </div>
+            </div>
+
+            <div class="kpi-grid" style="margin-bottom:0;">
+              <div class="kpi-card"><div class="kpi-label">Campus Efficiency Avg</div><div id="cc-avg-score" class="kpi-value">0 / 100</div><div class="kpi-meta">Documented formula</div></div>
+              <div class="kpi-card"><div class="kpi-label">Best Performing Room</div><div id="cc-best-room" class="kpi-value" style="font-size:16px;">--</div><div id="cc-best-score" class="kpi-meta">Score: --</div></div>
+              <div class="kpi-card warn"><div class="kpi-label">Needs Improvement</div><div id="cc-worst-room" class="kpi-value" style="font-size:16px;">--</div><div id="cc-worst-score" class="kpi-meta">Score: --</div></div>
+              <div class="kpi-card warn"><div class="kpi-label">Filtered Active Alerts</div><div id="cc-alerts-count" class="kpi-value">0</div><div class="kpi-meta">Wastage &amp; schedule alerts</div></div>
+              <div class="kpi-card info"><div class="kpi-label">Projected Savings (What-If)</div><div id="cc-proj-inr" class="kpi-value">₹0/mo</div><div id="cc-proj-kwh" class="kpi-meta">0 kWh projected (not actual)</div></div>
+            </div>
+          </div>
+
+          <div id="cc-classrooms-grid" class="grid-3"></div>
+
+          <div class="grid-2">
+            <div class="glass-card">
+              <div class="card-header"><div class="card-title">Command Centre Wastage Alerts</div><span class="badge badge-rose">Live Diagnostics</span></div>
+              <div id="cc-alerts-list" style="display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto;"></div>
+            </div>
+            <div class="glass-card">
+              <div class="card-header"><div class="card-title">Top Ranked Recommendations (WHY Explained)</div><span class="badge badge-emerald">Confidence Weighted</span></div>
+              <div id="cc-recs-list" style="display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TIMETABLE & EFFICIENCY SCORE -->
+        <section id="section-timetable-efficiency" class="section-view">
+          <div class="glass-card" style="margin-bottom:16px;">
+            <div class="card-header">
+              <div><div class="card-title">Classroom Energy Efficiency Score (0–100)</div><div id="eff-formula-doc" class="card-subtitle">Score = 100 - (EmptyOp + Wastage + Lighting + Schedule + Historical penalties)</div></div>
+              <button id="btn-refresh-eff" class="btn btn-primary btn-sm">Recalculate Scores</button>
+            </div>
+            <div class="kpi-grid">
+              <div class="kpi-card"><div class="kpi-label">Campus Average Score</div><div id="eff-campus-avg" class="kpi-value">0</div></div>
+              <div class="kpi-card"><div class="kpi-label">Best Performing Classroom</div><div id="eff-best-name" class="kpi-value" style="font-size:17px;">--</div><div id="eff-best-val" class="kpi-meta">--</div></div>
+              <div class="kpi-card warn"><div class="kpi-label">Requires Improvement</div><div id="eff-worst-name" class="kpi-value" style="font-size:17px;">--</div><div id="eff-worst-val" class="kpi-meta">--</div></div>
+            </div>
+            <div class="grid-2" style="margin-bottom:0;">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Classroom</th><th>Score</th><th>Grade</th><th>Empty Op</th><th>Wastage</th><th>Lighting</th><th>Schedule</th><th>Hist.</th></tr></thead>
+                  <tbody id="eff-scores-tbody"></tbody>
+                </table>
+              </div>
+              <div class="chart-box"><canvas id="chart-efficiency-history"></canvas></div>
+            </div>
+          </div>
+
+          <div class="grid-12">
+            <div class="glass-card">
+              <div class="card-header">
+                <div><div class="card-title">Classroom Timetable &amp; Compliance</div><div class="card-subtitle">Compare live/manual occupancy against scheduled classes, free periods, and holidays</div></div>
+              </div>
+              <div class="table-wrap" style="max-height:360px;overflow-y:auto;">
+                <table class="data-table">
+                  <thead><tr><th>Classroom</th><th>Day / Time</th><th>Subject</th><th>Flags</th><th>Manual Occ. Override</th><th>Action</th></tr></thead>
+                  <tbody id="timetable-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-header"><div class="card-title">Add Classroom Schedule</div></div>
+              <form id="form-add-timetable" style="display:flex;flex-direction:column;gap:10px;">
+                <div><label class="field-label">Classroom</label><select id="tt-zone-id" class="form-select" style="width:100%;" required></select></div>
+                <div class="form-grid">
+                  <div>
+                    <label class="field-label">Day of Week</label>
+                    <select id="tt-day" class="form-select" style="width:100%;">
+                      <option value="ALL">ALL (Daily)</option><option value="MON">MON</option><option value="TUE">TUE</option><option value="WED">WED</option><option value="THU">THU</option><option value="FRI">FRI</option><option value="SAT">SAT</option><option value="SUN">SUN</option>
+                    </select>
+                  </div>
+                  <div><label class="field-label">Subject / Slot</label><input id="tt-subject" class="form-control" style="width:100%;" placeholder="e.g., Operating Systems" required /></div>
+                </div>
+                <div class="form-grid">
+                  <div><label class="field-label">Start Time</label><input id="tt-start" type="time" class="form-control" style="width:100%;" value="09:00" required /></div>
+                  <div><label class="field-label">End Time</label><input id="tt-end" type="time" class="form-control" style="width:100%;" value="10:00" required /></div>
+                </div>
+                <div style="display:flex;gap:14px;font-size:12px;">
+                  <label><input id="tt-free" type="checkbox" /> Free Period</label>
+                  <label><input id="tt-holiday" type="checkbox" /> Holiday / Non-Working</label>
+                </div>
+                <div><label class="field-label">Manual Occupancy Correction (Optional)</label><input id="tt-manual-occ" type="number" min="0" class="form-control" style="width:100%;" placeholder="Leave blank for camera count" /></div>
+                <button type="submit" class="btn btn-primary">+ Add Schedule Entry</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. LIVE ENERGY MONITORING -->
+        <section id="section-live-monitoring" class="section-view">
+          <div class="glass-card" style="margin-bottom:16px;">
+            <div class="card-header">
+              <div><div class="card-title">Real-Time Software Telemetry Control</div><div class="card-subtitle">Energy (kWh) = Power (W) × Elapsed Time (h) / 1000</div></div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <label class="field-label" style="margin:0;">Demo Speed:</label>
+                <select id="sim-speed-select" class="form-select">
+                  <option value="1">1x (Real-Time)</option>
+                  <option value="5">5x (Fast Demo)</option>
+                  <option value="10">10x (Rapid)</option>
+                  <option value="60">60x (1s = 1m)</option>
+                </select>
+                <button id="btn-live-start" class="btn btn-primary btn-sm">Start</button>
+                <button id="btn-live-pause" class="btn btn-amber btn-sm">Pause</button>
+              </div>
+            </div>
+            <div id="live-zone-bars" class="grid-3" style="margin-bottom:0;"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="glass-card">
+              <div class="card-header"><div class="card-title">Instantaneous Simulated Load Stream</div><span class="badge badge-emerald">1s Refresh</span></div>
+              <div class="chart-box-tall"><canvas id="chart-live-detail"></canvas></div>
+            </div>
+            <div class="glass-card">
+              <div class="card-header"><div class="card-title">Recent Persisted Energy Snapshots</div><button id="btn-refresh-history" class="btn btn-sm">Refresh</button></div>
+              <div class="table-wrap" style="max-height:290px;overflow-y:auto;">
+                <table class="data-table">
+                  <thead><tr><th>Time</th><th>Zone</th><th>Power (W)</th><th>Delta kWh</th><th>Source</th></tr></thead>
+                  <tbody id="live-history-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. APPLIANCE SIMULATOR -->
+        <section id="section-appliance-simulator" class="section-view">
+          <div class="glass-card" style="margin-bottom:16px;">
+            <div class="card-header">
+              <div><div class="card-title">Add Software-Simulated Appliance</div><div class="card-subtitle">Configure room, appliance category, wattage, and control mode</div></div>
+              <span class="badge badge-cyan">SIMULATION MODE</span>
+            </div>
+            <form id="form-add-appliance" class="form-grid">
+              <div><label class="field-label">Room / Zone</label><select id="add-app-zone" class="form-select" style="width:100%;" required></select></div>
+              <div><label class="field-label">Appliance Name</label><input id="add-app-name" class="form-control" style="width:100%;" placeholder="e.g., Smart LED Array" required /></div>
+              <div>
+                <label class="field-label">Appliance Type</label>
+                <select id="add-app-type" class="form-select" style="width:100%;">
+                  {% for t in appliance_types %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
+                </select>
+              </div>
+              <div><label class="field-label">Rated Power (W)</label><input id="add-app-watts" type="number" min="0" max="50000" step="1" class="form-control" style="width:100%;" value="40" required /></div>
+              <div><label class="field-label">Standby Power (W)</label><input id="add-app-standby" type="number" min="0" max="1000" step="1" class="form-control" style="width:100%;" value="0" /></div>
+              <div>
+                <label class="field-label">Control Mode</label>
+                <select id="add-app-mode" class="form-select" style="width:100%;">
+                  <option value="AUTO">AUTO (Occupancy)</option>
+                  <option value="FORCE_ON">FORCE_ON (Manual)</option>
+                  <option value="FORCE_OFF">FORCE_OFF (Manual)</option>
+                </select>
+              </div>
+              <div style="display:flex;align-items:flex-end;">
+                <button type="submit" class="btn btn-primary" style="width:100%;">+ Add Appliance</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-header">
+              <div><div class="card-title">Appliance Control Matrix</div><div class="card-subtitle">Real-time software switches, configurable wattages, and elapsed energy tracking</div></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <select id="filter-app-zone" class="form-select"><option value="">All Rooms</option></select>
+                <select id="filter-app-type" class="form-select">
+                  <option value="">All Types</option>
+                  {% for t in appliance_types %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Appliance</th><th>Room</th><th>Switch State</th><th>Control Mode</th>
+                    <th>Rated (W)</th><th>Current (W)</th><th>Energy (kWh)</th><th>Est. Cost</th><th>Runtime</th><th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="appliances-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- REAL-TIME LAPTOP WEBCAM PERSON DETECTION -->
+        <section id="section-classroom-webcam" class="section-view">
+          <div class="glass-card" style="margin-bottom:16px;">
+            <div class="card-header" style="margin-bottom:8px;">
+              <div>
+                <div class="card-title">
+                  REAL-TIME LAPTOP WEBCAM PERSON DETECTION
+                  <span class="badge badge-emerald">Pretrained YOLO (Person Class Only)</span>
+                </div>
+                <div class="card-subtitle">Live browser webcam via getUserMedia() + Python YOLO inference · Connected to simulated classroom appliances &amp; energy saving</div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <select id="webcam-zone-select" class="form-select"></select>
+                <span id="webcam-status-badge" class="badge badge-slate">Disconnected</span>
+                <button id="btn-webcam-start" class="btn btn-primary btn-sm">Start Camera</button>
+                <button id="btn-webcam-stop" class="btn btn-danger btn-sm" disabled>Stop Camera</button>
+              </div>
+            </div>
+            <div id="webcam-error-banner" style="display:none;padding:10px 14px;border-radius:10px;background:rgba(244,63,94,0.16);border:1px solid rgba(244,63,94,0.45);color:#fecdd3;font-size:12.5px;margin-top:8px;"></div>
+          </div>
+
+          <div class="grid-12">
+            <div class="glass-card">
+              <div class="card-header">
+                <div>
+                  <div id="webcam-room-title" class="card-title">Classroom Live Webcam Feed</div>
+                  <div class="card-subtitle">Real-time bounding boxes drawn around detected people only</div>
+                </div>
+                <span id="webcam-fps-badge" class="badge badge-cyan">Idle</span>
+              </div>
+              <div class="video-stage" style="position:relative;">
+                <video id="webcam-video" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+                <canvas id="webcam-overlay" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"></canvas>
+                <div id="webcam-placeholder" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(6,11,24,0.88);color:#94a3b8;text-align:center;padding:20px;">
+                  <div style="font-size:15px;font-weight:700;color:#f1f5f9;margin-bottom:6px;">Laptop Webcam Disconnected</div>
+                  <div style="font-size:12px;max-width:380px;">Select a classroom and click <strong>Start Camera</strong> to grant webcam permission and start real-time YOLO person detection.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title">Live Classroom Telemetry</div>
+                <span class="badge badge-cyan">Simulated Appliances</span>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px;">
+                <div class="kpi-card" style="padding:12px;">
+                  <div class="kpi-label">Detected People</div>
+                  <div id="webcam-count" style="font-size:38px;font-weight:900;line-height:1.1;color:#6ee7b7;">0</div>
+                  <div class="kpi-meta">Live YOLO headcount</div>
+                </div>
+                <div class="kpi-card info" style="padding:12px;">
+                  <div class="kpi-label">Occupancy Status</div>
+                  <div id="webcam-occ-status" style="font-size:22px;font-weight:800;margin-top:4px;color:#93c5fd;">EMPTY</div>
+                  <div id="webcam-last-ts" class="kpi-meta">Last detection: --</div>
+                </div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px;">
+                <div class="kpi-card" style="padding:8px 8px;text-align:center;">
+                  <div class="kpi-label" style="margin-bottom:2px;">Front</div>
+                  <div id="webcam-zone-front" style="font-size:19px;font-weight:800;color:#6ee7b7;">0</div>
+                  <div id="webcam-occ-front" style="font-size:10px;color:#64748b;">Empty</div>
+                </div>
+                <div class="kpi-card" style="padding:8px 8px;text-align:center;">
+                  <div class="kpi-label" style="margin-bottom:2px;">Middle</div>
+                  <div id="webcam-zone-middle" style="font-size:19px;font-weight:800;color:#67e8f9;">0</div>
+                  <div id="webcam-occ-middle" style="font-size:10px;color:#64748b;">Empty</div>
+                </div>
+                <div class="kpi-card" style="padding:8px 8px;text-align:center;">
+                  <div class="kpi-label" style="margin-bottom:2px;">Back</div>
+                  <div id="webcam-zone-back" style="font-size:19px;font-weight:800;color:#93c5fd;">0</div>
+                  <div id="webcam-occ-back" style="font-size:10px;color:#64748b;">Empty</div>
+                </div>
+                <div class="kpi-card" style="padding:8px 8px;text-align:center;">
+                  <div class="kpi-label" style="margin-bottom:2px;">Teacher Area</div>
+                  <div id="webcam-zone-teacher" style="font-size:19px;font-weight:800;color:#fcd34d;">0</div>
+                  <div id="webcam-occ-teacher" style="font-size:10px;color:#64748b;">Empty</div>
+                </div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;">
+                <div class="kpi-card info" style="padding:10px 10px;">
+                  <div class="kpi-label">Visible Light Est.</div>
+                  <div id="webcam-light-status" style="font-size:15px;font-weight:800;color:#fcd34d;">UNCERTAIN</div>
+                  <div id="webcam-light-meta" class="kpi-meta" style="color:#94a3b8;font-size:10px;">Visual only</div>
+                </div>
+                <div class="kpi-card info" style="padding:10px 10px;">
+                  <div class="kpi-label">Fan Movement</div>
+                  <div id="webcam-fan-status" style="font-size:15px;font-weight:800;color:#94a3b8;">UNCERTAIN</div>
+                  <div id="webcam-fan-meta" class="kpi-meta" style="color:#94a3b8;font-size:10px;">Visual motion only</div>
+                </div>
+                <div class="kpi-card info" style="padding:10px 10px;">
+                  <div class="kpi-label">Daylight Intelligence</div>
+                  <div id="webcam-daylight-status" style="font-size:15px;font-weight:800;color:#67e8f9;">UNCERTAIN</div>
+                  <div id="webcam-daylight-meta" class="kpi-meta" style="color:#94a3b8;font-size:10px;">Relative brightness</div>
+                </div>
+              </div>
+
+              <div class="kpi-card" style="padding:10px 12px;margin-bottom:10px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+                  <span>Automation &amp; Vacancy Timer:</span>
+                  <strong id="webcam-auto-status">Waiting for camera</strong>
+                </div>
+              </div>
+
+              <div class="card-title" style="font-size:12px;margin-bottom:6px;">Other Detected Appliances (Visual)</div>
+              <div id="webcam-other-appliances" style="font-size:11.5px;color:#94a3b8;margin-bottom:10px;">No computers, monitors, AC, or projectors detected in view.</div>
+
+              <div class="card-title" style="font-size:12.5px;margin-bottom:6px;">Simulated Classroom Appliances</div>
+              <div id="webcam-appliances-list" style="display:flex;flex-direction:column;gap:6px;max-height:155px;overflow-y:auto;"></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="glass-card">
+              <div class="card-header">
+                <div><div class="card-title">Classroom Occupancy Heatmap</div><div class="card-subtitle">Privacy-preserving spatial dwell grid (no facial identity stored)</div></div>
+                <span class="badge badge-emerald">8×12 Spatial Grid</span>
+              </div>
+              <canvas id="webcam-heatmap-canvas" width="360" height="190" style="width:100%;height:190px;border-radius:10px;background:#060b18;border:1px solid rgba(148,163,184,0.16);"></canvas>
+              <div style="display:flex;justify-content:space-between;font-size:10.5px;color:#94a3b8;margin-top:6px;">
+                <span>Top: Back Zone · Bottom: Front &amp; Teacher Area</span>
+                <span>Cool (Empty) → Warm (Active)</span>
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-header">
+                <div><div class="card-title">Zone Boundaries &amp; Daylight ROI Config</div><div class="card-subtitle">Normalized camera coordinates (0.0–1.0)</div></div>
+              </div>
+              <form id="form-zone-cv-config" class="form-grid" style="gap:8px;">
+                <div><label class="field-label">Middle Y Min</label><input id="cfg-middle-y" type="number" step="0.05" min="0.1" max="0.8" class="form-control" style="width:100%;" value="0.33" /></div>
+                <div><label class="field-label">Front Y Min</label><input id="cfg-front-y" type="number" step="0.05" min="0.2" max="0.9" class="form-control" style="width:100%;" value="0.66" /></div>
+                <div><label class="field-label">Teacher X Max</label><input id="cfg-teacher-xmax" type="number" step="0.05" min="0.1" max="1.0" class="form-control" style="width:100%;" value="0.30" /></div>
+                <div><label class="field-label">Teacher Y Min</label><input id="cfg-teacher-ymin" type="number" step="0.05" min="0.0" max="0.95" class="form-control" style="width:100%;" value="0.55" /></div>
+                <div><label class="field-label">Window X2 (ROI)</label><input id="cfg-win-x2" type="number" step="0.05" min="0.1" max="1.0" class="form-control" style="width:100%;" value="0.28" /></div>
+                <div><label class="field-label">Daylight Threshold</label><input id="cfg-daylight-thresh" type="number" step="5" min="60" max="240" class="form-control" style="width:100%;" value="155" /></div>
+                <div style="grid-column:1 / -1;"><button type="submit" class="btn btn-primary btn-sm" style="width:100%;">Save Zone &amp; Daylight Configuration</button></div>
+              </form>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="glass-card">
+              <div class="card-header">
+                <div><div class="card-title">Classroom Occupancy History Chart</div><div class="card-subtitle">Real laptop webcam observations over time</div></div>
+              </div>
+              <div class="chart-box"><canvas id="chart-webcam-history"></canvas></div>
+            </div>
+            <div class="glass-card">
+              <div class="card-header">
+                <div><div class="card-title">Wastage Alerts &amp; Saving Recommendations</div><div class="card-subtitle">Triggered from live occupancy + simulated appliance states</div></div>
+              </div>
+              <div id="webcam-alerts-list" style="margin-bottom:10px;"></div>
+              <div id="webcam-recs-list"></div>
+            </div>
+          </div>
+
+          <div class="glass-card" style="margin-bottom:16px;">
+            <div class="card-header">
+              <div><div class="card-title">Classroom-Wise Occupancy History &amp; Reports</div><div class="card-subtitle">Real webcam observations (LAPTOP_WEBCAM) distinguished from simulated energy metrics</div></div>
+              <button id="btn-refresh-webcam-report" class="btn btn-sm">Refresh Report</button>
+            </div>
+            <div class="table-wrap" style="max-height:240px;overflow-y:auto;">
+              <table class="data-table">
+                <thead><tr><th>Timestamp</th><th>Classroom</th><th>Occupancy Count</th><th>Status</th><th>Camera Status</th><th>Detection Source</th><th>Confidence</th></tr></thead>
+                <tbody id="webcam-report-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-header">
+              <div><div class="card-title">Advanced CV Observation Log (Zones, Lights, Fans &amp; Appliances)</div><div class="card-subtitle">Visual estimates only — not confirmed electrical readings</div></div>
+            </div>
+            <div class="table-wrap" style="max-height:260px;overflow-y:auto;">
+              <table class="data-table">
+                <thead><tr><th>Timestamp</th><th>Classroom</th><th>People (F/M/B)</th><th>Light Estimate</th><th>Fan Motion</th><th>Other Appliances</th><th>CV Wastage Alert</th></tr></thead>
+                <tbody id="webcam-cv-report-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. CCTV & OCCUPANCY INTELLIGENCE -->
+        <section id="section-cctv-occupancy" class="section-view">
+          <div class="grid-12">
+            <div class="glass-card">
+              <div class="card-header">
+                <div><div class="card-title">Live CCTV Person Detection Feed</div><div id="cctv-zone-meta" class="card-subtitle">OpenCV person detection with MJPEG streaming</div></div>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <select id="cctv-zone-select" class="form-select"></select>
+                  <span id="cctv-status-pill" class="badge badge-cyan">FALLBACK / DEMO MODE</span>
+                </div>
+              </div>
+              <div class="video-stage">
+                <img id="cctv-stream-img" alt="Live Zone CCTV Feed" src="" />
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap;gap:10px;">
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                  <span class="field-label" style="margin:0;">Manual Occupancy Controls:</span>
+                  <button class="btn btn-primary btn-sm" onclick="occupancyAction('increment')">+ Increase</button>
+                  <button class="btn btn-amber btn-sm" onclick="occupancyAction('decrement')">- Decrease</button>
+                  <button class="btn btn-danger btn-sm" onclick="occupancyAction('clear')">C Clear (0)</button>
+                  <button class="btn btn-cyan btn-sm" onclick="occupancyAction('auto')">A Auto CV Detect</button>
+                </div>
+                <button id="btn-run-cv-once" class="btn btn-sm">Run CV Detection Frame</button>
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-header"><div class="card-title">Camera Source Configuration</div></div>
+              <form id="form-camera-config" style="display:flex;flex-direction:column;gap:12px;">
+                <div>
+                  <label class="field-label">Input Type</label>
+                  <select id="cam-source-type" class="form-select" style="width:100%;">
+                    <option value="SAMPLE">Built-in Sample CCTV Footage</option>
+                    <option value="WEBCAM">Local Webcam (Index 0)</option>
+                    <option value="UPLOAD">Upload MP4 / AVI Video</option>
+                    <option value="RTSP">RTSP CCTV Stream</option>
+                    <option value="HTTP">HTTP Video Stream</option>
+                    <option value="OFFLINE">Simulate Stream Offline</option>
+                  </select>
+                </div>
+                <div id="cam-sample-group">
+                  <label class="field-label">Sample Footage Clip</label>
+                  <select id="cam-sample-select" class="form-select" style="width:100%;">
+                    <option value="classroom_demo.mp4">Classroom Demo (3 People)</option>
+                    <option value="lab_demo.mp4">Computer Lab Demo (2 People)</option>
+                    <option value="library_demo.mp4">Main Library Demo (4 People)</option>
+                    <option value="seminar_demo.mp4">Seminar Hall Demo (0 People)</option>
+                  </select>
+                </div>
+                <div id="cam-uri-group" style="display:none;">
+                  <label class="field-label">Webcam Index or Stream URL</label>
+                  <input id="cam-source-uri" class="form-control" style="width:100%;" placeholder="0 or rtsp://... or http://..." />
+                </div>
+                <div id="cam-upload-group" style="display:none;">
+                  <label class="field-label">Upload Video File (.mp4, .avi, .mov, .mkv, .webm)</label>
+                  <input id="cam-upload-file" type="file" accept=".mp4,.avi,.mov,.mkv,.webm" class="form-control" style="width:100%;" />
+                </div>
+                <button type="submit" class="btn btn-primary">Apply Camera Configuration</button>
+              </form>
+
+              <hr style="border:none;border-top:1px solid var(--border-glass);margin:16px 0;" />
+              <div class="card-title" style="margin-bottom:10px;">All Zones Occupancy Status</div>
+              <div id="occupancy-cards-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. CAMPUS DIGITAL TWIN -->
+        <section id="section-digital-twin" class="section-view">
+          <div class="glass-card" style="margin-bottom:16px;">
+            <div class="card-header">
+              <div><div class="card-title">Interactive Campus Digital Twin</div><div class="card-subtitle">Click any room node to inspect live occupancy, camera, appliances, and alerts</div></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <select id="twin-building-filter" class="form-select"><option value="">All Buildings</option></select>
+                <select id="twin-floor-filter" class="form-select"><option value="">All Floors</option><option value="1">Floor 1</option><option value="2">Floor 2</option></select>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;font-size:11px;">
+              <span class="badge badge-emerald">● Green: Occupied</span>
+              <span class="badge badge-blue">● Blue: Power Saver</span>
+              <span class="badge badge-amber">● Yellow: Vacancy Grace</span>
+              <span class="badge badge-rose">● Red: Energy Waste Detected</span>
+              <span class="badge badge-slate">● Grey: Camera Offline</span>
+            </div>
+            <div id="twin-floorplan" class="twin-floorplan"></div>
+          </div>
+
+          <div class="grid-12">
+            <div id="twin-inspector" class="glass-card">
+              <div class="card-header"><div id="twin-insp-title" class="card-title">Select a Room to Inspect</div><span id="twin-insp-badge" class="badge badge-cyan">Interactive</span></div>
+              <div id="twin-insp-body" class="card-subtitle">Click any room tile above to view appliances, occupancy controls, wastage, and recommendations.</div>
+            </div>
+            <div class="glass-card">
+              <div class="card-header"><div class="card-title">Add Campus Zone</div></div>
+              <form id="form-add-zone" style="display:flex;flex-direction:column;gap:10px;">
+                <div><label class="field-label">Room Name</label><input id="zone-name" class="form-control" style="width:100%;" placeholder="e.g., Physics Lab 103" required /></div>
+                <div class="form-grid">
+                  <div><label class="field-label">Building</label><input id="zone-building" class="form-control" style="width:100%;" value="Main Academic Block" required /></div>
+                  <div><label class="field-label">Floor</label><input id="zone-floor" type="number" min="1" max="20" class="form-control" style="width:100%;" value="1" required /></div>
+                </div>
+                <div class="form-grid">
+                  <div><label class="field-label">Type</label><select id="zone-type" class="form-select" style="width:100%;"><option>Classroom</option><option>Laboratory</option><option>Library</option><option>Seminar Hall</option><option>Office</option></select></div>
+                  <div><label class="field-label">Capacity</label><input id="zone-capacity" type="number" min="1" class="form-control" style="width:100%;" value="50" required /></div>
+                </div>
+                <button type="submit" class="btn btn-primary">+ Create Campus Zone</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. ENERGY WASTE DETECTION -->
+        <section id="section-waste-detection" class="section-view">
+          <div class="glass-card">
+            <div class="card-header">
+              <div><div class="card-title">Standby &amp; Abnormal Energy Waste Detection</div><div class="card-subtitle">Rule-based diagnostics powered by live occupancy, schedules, standby states, and 7-day baselines</div></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <select id="anomaly-status-filter" class="form-select"><option value="ACTIVE">Active Anomalies</option><option value="RESOLVED">Resolved</option><option value="ALL">All History</option></select>
+                <button id="btn-scan-anomalies" class="btn btn-primary btn-sm">Run Anomaly Scan</button>
+              </div>
+            </div>
+            <div id="anomalies-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+        </section>
+
+        <!-- 7. AI SAVING ADVISOR -->
+        <section id="section-ai-advisor" class="section-view">
+          <div class="grid-12">
+            <div class="glass-card">
+              <div class="card-header">
+                <div><div class="card-title">Actionable Saving Recommendations</div><div class="card-subtitle">Derived from live consumption, occupancy, anomalies, and tariff</div></div>
+                <button id="btn-regen-recs" class="btn btn-primary btn-sm">Refresh Recommendations</button>
+              </div>
+              <div id="rec-category-pills" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;"></div>
+              <div id="recommendations-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-header">
+                <div><div class="card-title">AI Energy Advisor Assistant</div><div class="card-subtitle">Built-in telemetry engine (works 100% offline)</div></div>
+              </div>
+              <div id="advisor-chat-box" class="chat-box">
+                <div class="chat-msg bot">Hello! I analyze your live simulated campus energy, occupancy, anomalies, and historical baselines. Ask me a question or tap a prompt below.</div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+                <button class="btn btn-sm" onclick="askPresetQuestion('Which classroom is wasting the most energy?')">Who is wasting most?</button>
+                <button class="btn btn-sm" onclick="askPresetQuestion('How can I reduce electricity costs?')">Reduce costs?</button>
+                <button class="btn btn-sm" onclick="askPresetQuestion('Which appliances consume the most power?')">Top consumers?</button>
+                <button class="btn btn-sm" onclick="askPresetQuestion('How much energy did we save today?')">Saved today?</button>
+                <button class="btn btn-sm" onclick="askPresetQuestion('Why was an anomaly detected?')">Explain anomalies</button>
+                <button class="btn btn-sm" onclick="askPresetQuestion('Which rooms should enter Power Saver mode?')">Power Saver rooms?</button>
+              </div>
+              <form id="form-advisor-chat" style="display:flex;gap:8px;">
+                <input id="advisor-chat-input" class="form-control" style="flex:1;" placeholder="Ask about energy waste, costs, appliances, or anomalies..." required />
+                <button type="submit" class="btn btn-primary">Ask AI</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. PREDICTIVE ANALYTICS -->
+        <section id="section-predictive-analytics" class="section-view">
+          <div class="glass-card" style="margin-bottom:16px;">
+            <div class="card-header">
+              <div><div class="card-title">Predictive Energy Demand &amp; Expenditure</div><div id="pred-disclaimer" class="card-subtitle">Forecasts computed via Moving Average + Linear Regression</div></div>
+              <span id="pred-badge" class="badge badge-amber">DEMO FORECAST</span>
+            </div>
+            <div class="kpi-grid" style="margin-bottom:0;">
+              <div class="kpi-card info"><div class="kpi-label">Next 7 Days Forecast</div><div id="pred-weekly-kwh" class="kpi-value">0 kWh</div><div id="pred-weekly-cost" class="kpi-meta">Est. ₹0</div></div>
+              <div class="kpi-card info"><div class="kpi-label">30-Day Expenditure Forecast</div><div id="pred-monthly-kwh" class="kpi-value">0 kWh</div><div id="pred-monthly-cost" class="kpi-meta">Est. ₹0</div></div>
+              <div class="kpi-card"><div class="kpi-label">Potential Monthly Savings</div><div id="pred-savings-kwh" class="kpi-value">0 kWh</div><div id="pred-savings-cost" class="kpi-meta">Est. ₹0 saved</div></div>
+              <div class="kpi-card warn"><div class="kpi-label">Predicted Peak Hours</div><div id="pred-peak-hours" class="kpi-value" style="font-size:16px;">--</div><div class="kpi-meta">Highest forecasted load</div></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="glass-card">
+              <div class="card-header"><div class="card-title">Next 24h Power Forecast vs Historical Average</div></div>
+              <div class="chart-box-tall"><canvas id="chart-pred-hourly"></canvas></div>
+            </div>
+            <div class="glass-card">
+              <div class="card-header"><div class="card-title">Next 7 Days Forecasted Energy &amp; Potential Savings</div></div>
+              <div class="chart-box-tall"><canvas id="chart-pred-daily"></canvas></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="glass-card">
+              <div class="card-header">
+                <div><div class="card-title">Most Energy-Consuming Appliances</div><div class="card-subtitle">Software-tracked appliance energy intelligence</div></div>
+                <div style="display:flex;gap:6px;">
+                  <select id="intel-zone-filter" class="form-select"><option value="">All Rooms</option></select>
+                  <select id="intel-type-filter" class="form-select"><option value="">All Types</option>{% for t in appliance_types %}<option value="{{ t }}">{{ t }}</option>{% endfor %}</select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Appliance</th><th>Room</th><th>Status</th><th>kWh</th><th>Share</th><th>Est. Cost</th></tr></thead>
+                  <tbody id="intel-ranking-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="glass-card">
+              <div class="card-header"><div class="card-title">Likely Unused / Underutilized Rooms</div></div>
+              <div id="pred-unused-rooms" style="display:flex;flex-direction:column;gap:8px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. CARBON FOOTPRINT -->
+        <section id="section-carbon-footprint" class="section-view">
+          <div class="glass-card" style="margin-bottom:16px;">
+            <div class="card-header">
+              <div><div class="card-title">Carbon Footprint &amp; Sustainability Estimates</div><div id="carbon-methodology" class="card-subtitle">CO2 avoided = Energy saved × Configurable emission factor</div></div>
+              <span class="badge badge-emerald">Estimated Impact</span>
+            </div>
+            <div class="kpi-grid">
+              <div class="kpi-card"><div class="kpi-label">Today's CO2 Avoided</div><div id="carbon-today" class="kpi-value">0 kg</div><div class="kpi-meta">From saved electricity</div></div>
+              <div class="kpi-card"><div class="kpi-label">Weekly CO2 Avoided</div><div id="carbon-weekly" class="kpi-value">0 kg</div><div class="kpi-meta">7-day estimated impact</div></div>
+              <div class="kpi-card"><div class="kpi-label">Monthly CO2 Avoided</div><div id="carbon-monthly" class="kpi-value">0 kg</div><div class="kpi-meta">30-day estimated impact</div></div>
+              <div class="kpi-card info"><div class="kpi-label">Trees Annual Equivalent</div><div id="carbon-trees" class="kpi-value">0</div><div class="kpi-meta">~21.77 kg CO2/tree/yr</div></div>
+              <div class="kpi-card info"><div class="kpi-label">Car km Avoided</div><div id="carbon-car" class="kpi-value">0 km</div><div class="kpi-meta">~0.192 kg CO2/km</div></div>
+            </div>
+            <div style="margin-top:8px;">
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+                <span>Monthly Sustainability Target Progress (50 kg CO2 avoided)</span>
+                <strong id="carbon-progress-pct">0%</strong>
+              </div>
+              <div class="progress-track"><div id="carbon-progress-bar" class="progress-fill" style="width:0%;"></div></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="glass-card">
+              <div class="card-header"><div class="card-title">Zone-Wise CO2 Emissions Avoided (kg)</div></div>
+              <div class="chart-box"><canvas id="chart-carbon-zones"></canvas></div>
+            </div>
+            <div class="glass-card">
+              <div class="card-header"><div class="card-title">Zone Sustainability Breakdown</div></div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Zone</th><th>Saved (kWh)</th><th>Cost Saved</th><th>CO2 Avoided (kg)</th></tr></thead>
+                  <tbody id="carbon-zones-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. ENERGY COMPARISON & WHAT-IF -->
+        <section id="section-energy-comparison" class="section-view">
+          <div class="grid-2">
+            <div class="glass-card">
+              <div class="card-header">
+                <div><div class="card-title">Normal Operation vs Smart Operation</div><div class="card-subtitle">Realized baseline comparison</div></div>
+              </div>
+              <div class="kpi-grid" style="grid-template-columns:repeat(2,1fr);">
+                <div class="kpi-card warn"><div class="kpi-label">Weekly Normal Schedule Est.</div><div id="comp-normal-kwh" class="kpi-value">0 kWh</div></div>
+                <div class="kpi-card"><div class="kpi-label">Weekly Smart Operation</div><div id="comp-smart-kwh" class="kpi-value">0 kWh</div></div>
+                <div class="kpi-card"><div class="kpi-label">Weekly Saved</div><div id="comp-saved-kwh" class="kpi-value">0 kWh</div><div id="comp-reduction-pct" class="kpi-meta">0% reduction</div></div>
+                <div class="kpi-card info"><div class="kpi-label">Weekly Cost &amp; CO2 Saved</div><div id="comp-cost-saved" class="kpi-value">₹0</div><div id="comp-co2-saved" class="kpi-meta">0 kg CO2</div></div>
+              </div>
+              <div class="chart-box"><canvas id="chart-normal-vs-smart"></canvas></div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-header">
+                <div><div class="card-title">Interactive What-If Scenario Simulator</div><div class="card-subtitle">Explore hypothetical savings before applying policies</div></div>
+                <span class="badge badge-amber">HYPOTHETICAL PROJECTION</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px;"><span>Vacancy grace period (Lights OFF):</span><strong id="lbl-whatif-lights">5 min</strong></div>
+                  <input id="whatif-lights" type="range" min="1" max="30" value="5" style="width:100%;" />
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px;"><span>Vacancy grace period (Fans OFF):</span><strong id="lbl-whatif-fans">10 min</strong></div>
+                  <input id="whatif-fans" type="range" min="1" max="30" value="10" style="width:100%;" />
+                </div>
+                <div class="form-grid" style="gap:10px;">
+                  <div>
+                    <label class="field-label">Fan Operating Duration (hrs/day)</label>
+                    <input id="whatif-fan-hours" type="number" step="0.5" min="1" max="24" value="6" class="form-control" style="width:100%;" />
+                  </div>
+                  <div>
+                    <label class="field-label">Classroom Schedule (hrs/day)</label>
+                    <input id="whatif-sched-hours" type="number" step="0.5" min="1" max="24" value="8" class="form-control" style="width:100%;" />
+                  </div>
+                  <div>
+                    <label class="field-label">Lighting Policy</label>
+                    <select id="whatif-lighting-policy" class="form-select" style="width:100%;">
+                      <option value="auto_off">Auto OFF on Vacancy</option>
+                      <option value="daylight_dim">Daylight Harvesting + Auto OFF</option>
+                      <option value="manual">Manual Only</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label">Appliance Wattage Scale (%)</label>
+                    <input id="whatif-watt-scale" type="number" step="10" min="50" max="200" value="100" class="form-control" style="width:100%;" />
+                  </div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px;"><span>Reduce AC runtime / setpoint load by:</span><strong id="lbl-whatif-ac">20%</strong></div>
+                  <input id="whatif-ac" type="range" min="0" max="60" value="20" style="width:100%;" />
+                </div>
+                <label style="display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer;">
+                  <input id="whatif-powersaver" type="checkbox" checked />
+                  Put unused rooms &amp; standby loads into Power Saver mode
+                </label>
+                <div style="display:flex;gap:8px;">
+                  <button id="btn-run-whatif" class="btn btn-primary" style="flex:1;">Simulate What-If Projection</button>
+                  <button id="btn-save-whatif" class="btn btn-cyan">Save Scenario</button>
+                </div>
+
+                <div class="kpi-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:0;">
+                  <div class="kpi-card"><div class="kpi-label">Projected Monthly Savings</div><div id="whatif-monthly-kwh" class="kpi-value">0 kWh</div><div id="whatif-monthly-inr" class="kpi-meta">₹0/month</div></div>
+                  <div class="kpi-card info"><div class="kpi-label">Projected CO2 &amp; Cut</div><div id="whatif-monthly-co2" class="kpi-value">0 kg</div><div id="whatif-reduction" class="kpi-meta">0% cut</div></div>
+                </div>
+                <div id="whatif-disclaimer" class="card-subtitle">PROJECTED SAVINGS (Not Actual Measured Savings).</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. AUTOMATION CENTER -->
+        <section id="section-automation-center" class="section-view">
+          <div class="glass-card" style="margin-bottom:16px;">
+            <div class="card-header">
+              <div><div class="card-title">Occupancy-Based Software Automation Engine</div><div class="card-subtitle">Automatic Lights/Fans control with configurable vacancy grace period &amp; manual override protection</div></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <label style="display:flex;align-items:center;gap:6px;font-size:12px;">
+                  <input id="auto-enabled-toggle" type="checkbox" checked /> Automation Enabled
+                </label>
+                <select id="auto-grace-select" class="form-select">
+                  <option value="30">30 seconds grace</option>
+                  <option value="60">60 seconds grace</option>
+                  <option value="120">120 seconds grace</option>
+                  <option value="custom">Custom...</option>
+                </select>
+                <input id="auto-grace-custom" type="number" min="5" max="3600" class="form-control" style="width:90px;display:none;" placeholder="sec" />
+                <button id="btn-save-auto-settings" class="btn btn-primary btn-sm">Save Policy</button>
+                <button id="btn-run-auto-cycle" class="btn btn-cyan btn-sm">Run Cycle Now</button>
+                <button id="btn-power-saver-empty" class="btn btn-amber btn-sm">Power Saver Empty Rooms</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Zone</th><th>Occupancy</th><th>Grid Mode</th><th>Vacancy Timer</th><th>AUTO Appliances</th><th>Manual Overrides</th><th>Action</th></tr></thead>
+                <tbody id="automation-zones-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-header"><div class="card-title">Automation Rule Specification</div></div>
+            <div class="grid-3" style="margin-bottom:0;">
+              <div class="kpi-card"><div class="kpi-label">Rule 1: Occupancy &gt; 0</div><div style="font-size:12px;">Sets Grid Mode to <strong>ACTIVE</strong>, clears vacancy timer, switches <strong>AUTO</strong> lights &amp; fans <strong>ON</strong>.</div></div>
+              <div class="kpi-card warn"><div class="kpi-label">Rule 2: Occupancy = 0</div><div style="font-size:12px;">Starts configurable grace countdown. Once expired, switches <strong>AUTO</strong> lights/fans/AC <strong>OFF</strong> &amp; activates <strong>POWER_SAVER</strong>.</div></div>
+              <div class="kpi-card info"><div class="kpi-label">Rule 3: Override Protection</div><div style="font-size:12px;">Devices in <strong>FORCE_ON</strong> or <strong>FORCE_OFF</strong> are never overwritten by automation until returned to <strong>AUTO</strong>.</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 12. EVENT HISTORY -->
+        <section id="section-event-history" class="section-view">
+          <div class="glass-card">
+            <div class="card-header">
+              <div><div class="card-title">Live Automation &amp; Telemetry Event Log</div><div class="card-subtitle">Real-time audit trail of switches, occupancy, cameras, timers, and anomalies</div></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <select id="event-zone-filter" class="form-select"><option value="">All Rooms</option></select>
+                <select id="event-cat-filter" class="form-select">
+                  <option value="">All Categories</option>
+                  <option value="APPLIANCE">Appliance</option>
+                  <option value="AUTOMATION">Automation</option>
+                  <option value="POWER_SAVER">Power Saver</option>
+                  <option value="VACANCY_TIMER">Vacancy Timer</option>
+                  <option value="ANOMALY_DETECTED">Anomaly Detected</option>
+                  <option value="OCCUPANCY_DETECTED">Occupancy</option>
+                  <option value="MANUAL_OVERRIDE">Manual Override</option>
+                  <option value="CAMERA_CONFIG">Camera</option>
+                </select>
+                <select id="event-sev-filter" class="form-select">
+                  <option value="">All Severities</option>
+                  <option value="INFO">INFO</option>
+                  <option value="LOW">LOW</option>
+                  <option value="MEDIUM">MEDIUM</option>
+                  <option value="HIGH">HIGH</option>
+                  <option value="CRITICAL">CRITICAL</option>
+                </select>
+                <input id="event-date-filter" type="date" class="form-control" />
+                <button id="btn-refresh-events" class="btn btn-sm">Refresh</button>
+              </div>
+            </div>
+            <div class="table-wrap" style="max-height:540px;overflow-y:auto;">
+              <table class="data-table">
+                <thead><tr><th>Timestamp</th><th>Category</th><th>Room</th><th>Appliance</th><th>Severity</th><th>Description</th></tr></thead>
+                <tbody id="events-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 13. SETTINGS -->
+        <section id="section-settings" class="section-view">
+          <div class="glass-card">
+            <div class="card-header">
+              <div><div class="card-title">Platform &amp; Simulation Settings</div><div class="card-subtitle">Configure tariff, emission factor, operating schedule, and optional LLM assistant</div></div>
+            </div>
+            <form id="form-settings" class="form-grid">
+              <div><label class="field-label">Institution Name</label><input id="set-institution" class="form-control" style="width:100%;" /></div>
+              <div><label class="field-label">Electricity Tariff (₹/kWh)</label><input id="set-tariff" type="number" step="0.1" min="0.1" class="form-control" style="width:100%;" /></div>
+              <div><label class="field-label">CO2 Emission Factor (kg/kWh)</label><input id="set-emission" type="number" step="0.01" min="0.05" class="form-control" style="width:100%;" /></div>
+              <div><label class="field-label">Vacancy Grace (seconds)</label><input id="set-grace" type="number" min="5" max="3600" class="form-control" style="width:100%;" /></div>
+              <div><label class="field-label">Simulation Speed Multiplier</label><input id="set-speed" type="number" step="0.5" min="0.5" max="120" class="form-control" style="width:100%;" /></div>
+              <div><label class="field-label">Schedule Start Hour (0–23)</label><input id="set-sched-start" type="number" min="0" max="23" class="form-control" style="width:100%;" /></div>
+              <div><label class="field-label">Schedule End Hour (1–24)</label><input id="set-sched-end" type="number" min="1" max="24" class="form-control" style="width:100%;" /></div>
+              <div><label class="field-label">Computer Inactivity Threshold (min)</label><input id="set-inactivity" type="number" min="1" max="240" class="form-control" style="width:100%;" /></div>
+              <div>
+                <label class="field-label">Optional LLM Enhancement</label>
+                <select id="set-llm-enabled" class="form-select" style="width:100%;">
+                  <option value="false">Disabled (Built-in Rule Engine)</option>
+                  <option value="true">Enabled (Optional API Key)</option>
+                </select>
+              </div>
+              <div><label class="field-label">Optional LLM Model</label><input id="set-llm-model" class="form-control" style="width:100%;" placeholder="gpt-4o-mini" /></div>
+              <div><label class="field-label">Optional LLM API Key (never exposed)</label><input id="set-llm-key" type="password" class="form-control" style="width:100%;" placeholder="Leave blank for offline mode" /></div>
+              <div style="display:flex;align-items:flex-end;gap:8px;">
+                <button type="submit" class="btn btn-primary" style="flex:1;">Save Settings</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/static/js/script.js"></script>
+  <script src="/static/js/dashboard.js"></script>
+  <script src="/static/js/appliances.js"></script>
+  <script src="/static/js/occupancy.js"></script>
+  <script src="/static/js/energy.js"></script>
+  <script src="/static/js/analytics.js"></script>
+  <script src="/static/js/advisor.js"></script>
+  <script src="/static/js/webcam.js"></script>
+  <script src="/static/js/intelligence.js"></script>
+</body>
+</html>
